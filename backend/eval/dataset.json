@@ -1,0 +1,76 @@
+{
+  "description": "Retrieval + answer quality dataset for the sample company policies. Upload backend/eval/sample_pdfs via the admin panel before running evaluation.",
+  "top_k": 6,
+  "items": [
+    {
+      "id": "work-hours",
+      "question": "Kompaniyada ish vaqti qanday?",
+      "expected_document": "ichki_tartib_qoidalari.pdf",
+      "expected_keywords": ["09:00", "18:00"],
+      "must_refuse": false
+    },
+    {
+      "id": "lunch-break",
+      "question": "Tushlik tanaffusi soat nechada va qancha davom etadi?",
+      "expected_document": "ichki_tartib_qoidalari.pdf",
+      "expected_keywords": ["13:00", "14:00"],
+      "must_refuse": false
+    },
+    {
+      "id": "remote-days",
+      "question": "Haftada necha kun masofadan ishlash mumkin?",
+      "expected_document": "ichki_tartib_qoidalari.pdf",
+      "expected_keywords": ["2 kun"],
+      "must_refuse": false
+    },
+    {
+      "id": "vacation-days",
+      "question": "Yillik haq to'lanadigan ta'til necha ish kuni?",
+      "expected_document": "tatil_siyosati.pdf",
+      "expected_keywords": ["24 ish kuni"],
+      "must_refuse": false
+    },
+    {
+      "id": "vacation-request",
+      "question": "Ta'til arizasini qancha vaqt oldin topshirish kerak?",
+      "expected_document": "tatil_siyosati.pdf",
+      "expected_keywords": ["14 kalendar kun"],
+      "must_refuse": false
+    },
+    {
+      "id": "password-policy",
+      "question": "Parol kamida necha belgidan iborat bo'lishi va qanchalik tez-tez almashtirilishi kerak?",
+      "expected_document": "malumotlar_xavfsizligi.pdf",
+      "expected_keywords": ["12 belgi", "90 kunda"],
+      "must_refuse": false
+    },
+    {
+      "id": "vpn-rule",
+      "question": "Umumiy Wi-Fi tarmog'ida ishlash uchun qanday qoida bor?",
+      "expected_document": "malumotlar_xavfsizligi.pdf",
+      "expected_keywords": ["VPN"],
+      "must_refuse": false
+    },
+    {
+      "id": "hotel-limit",
+      "question": "Toshkentda komandirovka paytida mehmonxona uchun kunlik limit qancha?",
+      "expected_document": "xarajatlarni_qoplash.pdf",
+      "expected_keywords": ["700 000"],
+      "must_refuse": false
+    },
+    {
+      "id": "expense-deadline",
+      "question": "Xarajatlar hisoboti necha ish kuni ichida topshiriladi?",
+      "expected_document": "xarajatlarni_qoplash.pdf",
+      "expected_keywords": ["5 ish kuni"],
+      "must_refuse": false
+    },
+    {
+      "id": "unanswerable",
+      "question": "Kompaniya avtomobil parkida nechta mashina bor?",
+      "expected_document": null,
+      "expected_keywords": [],
+      "must_refuse": true
+    }
+  ]
+}
