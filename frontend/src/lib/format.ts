@@ -39,10 +39,6 @@ export function formatShortDate(value: string): string {
   return `${date.getDate()} ${MONTHS[date.getMonth()]}`;
 }
 
-export function percent(score: number): string {
-  return `${Math.round(Math.max(0, Math.min(1, score)) * 100)}%`;
-}
-
 export function initials(name: string): string {
   return name
     .split(" ")

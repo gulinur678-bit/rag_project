@@ -2090,16 +2090,6 @@ textarea::placeholder {
   line-height: 1.35;
 }
 
-.source-score {
-  font-size: 10px;
-  color: var(--success);
-  background: var(--success-soft);
-  padding: 1px 6px;
-  border-radius: 999px;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
 .source-meta {
   display: block;
   font-size: 10.5px;

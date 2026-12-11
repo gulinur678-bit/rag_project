@@ -12,9 +12,7 @@ ostida iqtiboslar bilan manbalarni ko'radi.
 
 ## Ekran ko'rinishlari
 
-| Kirish | Chat |
-| --- | --- |
-| ![Kirish sahifasi](docs/screenshots/login.jpg) | ![Chat va manbalar](docs/screenshots/chat.jpg) |
+![Kirish sahifasi](docs/screenshots/login.jpg)
 
 | Admin — hujjatlar | Admin — xodimlar |
 | --- | --- |
@@ -28,7 +26,7 @@ ostida iqtiboslar bilan manbalarni ko'radi.
 
 - JWT orqali kirish, shaxsiy suhbatlar tarixi
 - Hujjatlar asosida savol-javob, javobda `[1]`, `[2]` iqtiboslar
-- Har bir javob ostida manba: hujjat nomi, fayl nomi, sahifa raqami, moslik foizi, parcha
+- Har bir javob ostida manba: hujjat nomi, fayl nomi, sahifa raqami, parcha
 - Suhbatni yaratish, ochish, o'chirish; markdown javoblar va jadval ro'yxatlari
 - "Bilimlar bazasi" — mavjud hujjatlar ro'yxati va qidiruv
 

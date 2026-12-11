@@ -6,7 +6,7 @@ import { ApiError, api } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
 import { BookIcon, MenuIcon, PlusIcon, SendIcon, SparkIcon, TrashIcon } from "../components/icons";
 import Modal from "../components/Modal";
-import { formatShortDate, initials, percent } from "../lib/format";
+import { formatShortDate, initials } from "../lib/format";
 import type {
   ChatResponse,
   Conversation,
@@ -37,7 +37,6 @@ function SourceList({ sources }: { sources: Source[] }) {
             <div className="source-body">
               <div className="source-head">
                 <strong>{source.document_title}</strong>
-                <span className="source-score">{percent(source.score)} moslik</span>
               </div>
               <span className="source-meta">
                 {source.filename} · {source.page}-sahifa
