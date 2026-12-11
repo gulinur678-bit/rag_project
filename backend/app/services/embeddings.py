@@ -19,10 +19,15 @@ def get_openai_client() -> AsyncOpenAI:
     global _client
     if not settings.openai_api_key:
         raise EmbeddingError(
-            "OPENAI_API_KEY sozlanmagan. .env fayliga kalitni qo'shing."
+            "AI kaliti sozlanmagan. .env faylidagi OPENAI_API_KEY ni to'ldiring."
         )
     if _client is None:
-        _client = AsyncOpenAI(api_key=settings.openai_api_key, timeout=60.0, max_retries=2)
+        _client = AsyncOpenAI(
+            api_key=settings.openai_api_key,
+            base_url=settings.ai_base_url,
+            timeout=60.0,
+            max_retries=2,
+        )
     return _client
 
 
@@ -37,10 +42,13 @@ async def embed_texts(texts: list[str]) -> list[list[float]]:
 
     for offset in range(0, len(texts), batch_size):
         batch = texts[offset : offset + batch_size]
-        response = await client.embeddings.create(
-            model=settings.openai_embedding_model,
-            input=batch,
-        )
+        kwargs: dict = {
+            "model": settings.openai_embedding_model,
+            "input": batch,
+        }
+        if settings.embedding_send_dimensions:
+            kwargs["dimensions"] = settings.embedding_dim
+        response = await client.embeddings.create(**kwargs)
         ordered = sorted(response.data, key=lambda item: item.index)
         for item in ordered:
             vector = list(item.embedding)

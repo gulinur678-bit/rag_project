@@ -12,8 +12,8 @@ flowchart LR
     FE -->|/api, JWT| API[FastAPI]
     API --> AUTH[Auth + RBAC]
     API --> RAG[RAG orchestrator]
-    RAG --> EMB[OpenAI embeddings]
-    RAG --> LLM[OpenAI chat]
+    RAG --> EMB[Embedding API]
+    RAG --> LLM[Chat LLM]
     API --> ING[Ingestion<br/>BackgroundTasks]
     ING --> EMB
     API --> DB[(PostgreSQL 16<br/>+ pgvector)]
@@ -30,6 +30,11 @@ flowchart LR
 | `app/models/` | SQLAlchemy modellari |
 | PostgreSQL | Foydalanuvchilar, hujjatlar, chunklar + vektorlar, suhbatlar |
 | Fayl tizimi | Original PDFlar (`backend/storage/uploads`) |
+
+Embedding va chat provayderi **OpenAI-mos API** orqali chaqiriladi: `OPENAI_BASE_URL`
+bo'sh bo'lsa OpenAI ishlatiladi, to'ldirilsa Gemini / OpenRouter / Groq / Ollama kabi
+boshqa endpoint. Model nomlari va o'lcham `.env` orqali boshqariladi; provayder almashsa
+vektorlar mos kelmaydi, shuning uchun hujjatlarni qayta indekslash shart.
 
 ---
 

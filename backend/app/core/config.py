@@ -30,12 +30,14 @@ class Settings(BaseSettings):
     # Database
     database_url: str = "postgresql+asyncpg://rag:rag@localhost:5434/rag"
 
-    # OpenAI
+    # AI provider (any OpenAI-compatible API: OpenAI, Gemini, OpenRouter, Ollama)
     openai_api_key: str = ""
+    openai_base_url: str = ""
     openai_chat_model: str = "gpt-4o-mini"
     openai_embedding_model: str = "text-embedding-3-small"
     embedding_dim: int = 1536
     embedding_batch_size: int = 64
+    embedding_send_dimensions: bool = True
 
     # RAG
     retrieval_top_k: int = 6
@@ -71,6 +73,12 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.environment.lower() == "production"
+
+    @property
+    def ai_base_url(self) -> str | None:
+        """Optional OpenAI-compatible endpoint (Gemini, OpenRouter, Ollama...)."""
+        base_url = self.openai_base_url.strip()
+        return base_url or None
 
     def ensure_directories(self) -> None:
         self.upload_dir.mkdir(parents=True, exist_ok=True)

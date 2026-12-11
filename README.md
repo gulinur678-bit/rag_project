@@ -73,7 +73,8 @@ ostida iqtiboslar bilan manbalarni ko'radi.
 - Docker Desktop (yoki Docker Engine + Compose)
 - Python **3.11+**
 - Node.js **20+** va npm
-- OpenAI API kaliti (embedding va chat uchun)
+- AI provayder kaliti: **OpenAI** yoki **Google Gemini** (bepul tier) yoki boshqa
+  OpenAI-mos API (OpenRouter, Groq, Ollama)
 
 ### 2. Konfiguratsiya
 
@@ -84,7 +85,7 @@ cp .env.example .env
 `.env` faylida kamida quyidagilarni to'ldiring:
 
 ```dotenv
-OPENAI_API_KEY=sk-...
+OPENAI_API_KEY=<kalit>
 JWT_SECRET=<uzun tasodifiy satr>
 ```
 
@@ -94,7 +95,30 @@ JWT secret yaratish:
 python3 -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
-> `.env` hech qachon gitga qo'shilmaydi (`.gitignore`da). API kalitni kodga yozmang.
+> `.env` hech qachon gitga qo'shilmaydi (`.gitignore`da). API kalitni kodga yozmang va
+> chatga yubormang.
+
+#### AI provayder variantlari
+
+| Provayder | `OPENAI_BASE_URL` | `OPENAI_CHAT_MODEL` | `OPENAI_EMBEDDING_MODEL` |
+| --- | --- | --- | --- |
+| OpenAI | bo'sh | `gpt-4o-mini` | `text-embedding-3-small` |
+| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai/` | `gemini-3.5-flash-lite` | `gemini-embedding-2` |
+| OpenRouter | `https://openrouter.ai/api/v1` | provayderdagi model ID | — (embedding yo'q, Gemini/Ollama ishlating) |
+
+Gemini kaliti: <https://aistudio.google.com/apikey>. Provayder almashganda embedding
+vektorlari ham o'zgaradi — barcha hujjatlarni **qayta indekslash** shart.
+
+Sozlamani tekshirish (kalit chop etilmaydi):
+
+```bash
+cd backend
+.venv/bin/python scripts/check_ai.py
+```
+
+Skript embedding o'lchami va chat javobini tekshiradi. Agar provayder `dimensions`
+parametrini qo'llamasa, `.env`da `EMBEDDING_SEND_DIMENSIONS=false` qiling va
+`EMBEDDING_DIM`ni real o'lchamga moslang.
 
 ### 3. Ma'lumotlar bazasi
 
@@ -172,6 +196,7 @@ Qo'lda:
 cd backend && .venv/bin/pytest -q
 cd frontend && npm run build
 cd backend && .venv/bin/python scripts/evaluate_retrieval.py --answers
+cd backend && .venv/bin/python scripts/check_ai.py
 ```
 
 ---
@@ -254,7 +279,8 @@ o'lchanadi — [docs/EVALUATION.md](docs/EVALUATION.md).
 
 | Muammo | Yechim |
 | --- | --- |
-| `OPENAI_API_KEY sozlanmagan` | `.env`da kalitni to'ldiring, backendni qayta ishga tushiring |
+| `AI kaliti sozlanmagan` | `.env`da `OPENAI_API_KEY`ni to'ldiring, backendni qayta ishga tushiring |
+| AI javob bermayapti / 503 | `.venv/bin/python scripts/check_ai.py` bilan provayder, model va limitlarni tekshiring |
 | Hujjat `failed`, "matn ajratib olinmadi" | PDF skanerlangan rasm bo'lishi mumkin; OCR qo'llab-quvvatlanmaydi |
 | `port 5434 already allocated` | `docker compose down`, band portni bo'shating yoki compose'da portni o'zgartiring |
 | Backend DBga ulanmayapti | `make db-up` va `docker compose ps` holatini tekshiring |

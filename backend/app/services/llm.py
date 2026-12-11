@@ -104,8 +104,17 @@ async def generate_answer(
             response_format={"type": "json_object"},
         )
     except Exception as exc:  # noqa: BLE001 - surfaced as a clean 503 by the API
-        logger.exception("OpenAI chat request failed")
-        raise LLMError(f"LLM xizmatida xatolik: {exc}") from exc
+        logger.warning("JSON-mode chat request failed, retrying without it: %s", exc)
+        try:
+            response = await client.chat.completions.create(
+                model=settings.openai_chat_model,
+                messages=messages,
+                temperature=0.1,
+                max_tokens=900,
+            )
+        except Exception as retry_exc:  # noqa: BLE001
+            logger.exception("LLM chat request failed")
+            raise LLMError(f"LLM xizmatida xatolik: {retry_exc}") from retry_exc
 
     content = response.choices[0].message.content or ""
     data = _parse_json(content)
