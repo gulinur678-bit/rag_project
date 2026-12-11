@@ -281,7 +281,8 @@ Maksimal 500 ta, `created_at` bo'yicha kamayish tartibida.
 
 ### `GET /admin/users`
 
-`UserOut[]`, `created_at` bo'yicha kamayish tartibida.
+`UserOut[]`, `created_at` bo'yicha kamayish tartibida. Ixtiyoriy query parametrlar:
+`q` (ism/email bo'yicha qidiruv) va `role` (`admin|user`). Maksimal 500 ta.
 
 ### `POST /admin/users`
 

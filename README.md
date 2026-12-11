@@ -42,7 +42,8 @@ ostida iqtiboslar bilan manbalarni ko'radi.
 
 **RAG va xavfsizlik**
 
-- `pypdf` bilan sahifama-sahifa matn ajratish, sahifalararo chunking (citation aniqligi uchun)
+- `pypdf` bilan sahifama-sahifa matn ajratish, sahifa chegarasini buzmaydigan chunking
+  (citation aniqligi uchun)
 - OpenAI `text-embedding-3-small` (1536 dim) + PostgreSQL `pgvector` (HNSW, cosine)
 - `gpt-4o-mini` bilan javob generatsiyasi, qat'iy citation validatsiyasi
 - bcrypt parol hashlash, JWT, `admin`/`user` rollari, barcha admin endpointlar himoyalangan
