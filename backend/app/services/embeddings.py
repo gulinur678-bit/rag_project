@@ -49,7 +49,10 @@ async def embed_texts(texts: list[str]) -> list[list[float]]:
         if settings.embedding_send_dimensions:
             kwargs["dimensions"] = settings.embedding_dim
         response = await client.embeddings.create(**kwargs)
-        ordered = sorted(response.data, key=lambda item: item.index)
+        ordered = list(response.data)
+        # Some OpenAI-compatible providers omit `index`; only sort when present.
+        if len(ordered) > 1 and all(item.index is not None for item in ordered):
+            ordered.sort(key=lambda item: item.index)
         for item in ordered:
             vector = list(item.embedding)
             if len(vector) != settings.embedding_dim:

@@ -48,7 +48,10 @@ async def check_embeddings() -> tuple[bool, str]:
         kwargs["dimensions"] = settings.embedding_dim
 
     response = await client.embeddings.create(**kwargs)
-    vectors = [list(item.embedding) for item in sorted(response.data, key=lambda i: i.index)]
+    items = list(response.data)
+    if len(items) > 1 and all(item.index is not None for item in items):
+        items.sort(key=lambda item: item.index)
+    vectors = [list(item.embedding) for item in items]
     dims = [len(vector) for vector in vectors]
     detail = f"o'lcham: {dims}"
     if any(dim != settings.embedding_dim for dim in dims):
